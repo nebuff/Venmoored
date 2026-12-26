@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Venmoored Practice",
+  "version": "0.1",
+  "content_scripts": [
+    {
+      "matches": ["https://mooted.app/*"],
+      "js": ["content.js"],
+      "css": ["theme.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["icon.png"], "matches": ["https://mooted.app/*"] }
+  ]
+}

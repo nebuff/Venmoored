@@ -1,0 +1,53 @@
+/* Top bar button */
+#practice-button { cursor: pointer; }
+#practice-button img { display: block; width: 22px; height: 22px; }
+#practice-button[data-placed="no"] {
+  position: fixed; top: 6px; right: 110px; z-index: 10;
+  background: transparent; border: 0;
+}
+
+/* Pop-up window: grows with your plugins, then scrolls */
+#practice-panel {
+  width: min(1200px, 94vw); height: fit-content;
+  min-height: 60vh; max-height: 93vh;
+  padding: 0; overflow: hidden; pointer-events: auto;
+  border: 1px solid #3a3842; border-radius: 12px;
+  background: #1c1b22; color: white; font-family: sans-serif;
+}
+#practice-panel[open] { display: flex; }
+#practice-panel::backdrop { background: rgba(0, 0, 0, 0.7); }
+#practice-panel aside {
+  width: 260px; flex-shrink: 0; padding: 16px; background: #2a2831;
+}
+#practice-panel [type=search] {
+  box-sizing: border-box; width: 100%; padding: 10px;
+  border: 1px solid #45434e; border-radius: 8px;
+  background: #242329; color: white;
+}
+#practice-panel aside p { margin: 24px 0 8px; font-size: 12px; opacity: 0.7; }
+.practice-tab { padding: 10px; border-radius: 8px; background: #413f47; }
+#practice-panel section { flex: 1; min-width: 0; overflow-y: auto; }
+#practice-panel header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 24px; border-bottom: 1px solid #3a3842;
+}
+#practice-panel header button {
+  border: 0; background: transparent; color: white;
+  font-size: 20px; cursor: pointer;
+}
+.practice-list {
+  display: grid; gap: 16px; padding: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.practice-list label {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; padding: 16px; cursor: pointer;
+  border: 1px solid #3a3842; border-radius: 10px; background: #242329;
+}
+.practice-list label[hidden] { display: none; }
+.practice-list small { display: block; margin-top: 4px; opacity: 0.7; }
+.practice-list input { width: 20px; height: 20px; flex-shrink: 0; accent-color: #625bea; }
+
+/* Gray pictures plugin (your icon stays in color) */
+.practice-gray img { filter: grayscale(1); }
+.practice-gray #practice-button img { filter: none; }
