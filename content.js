@@ -13,7 +13,10 @@ const plugins = [
   {
     name: "Upside down",
     description: "Flips pictures over.",
-    run: (on) => document.querySelectorAll("img").forEach((i) => (i.style.rotate = on ? "180deg" : "")),
+    run: (on) =>
+      document.querySelectorAll("img").forEach((i) => {
+        if (!i.closest("#practice-button")) i.style.rotate = on ? "180deg" : "";
+      }),
   }
 ];
 
